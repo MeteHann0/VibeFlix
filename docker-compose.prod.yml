@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: vibeflix_db_prod
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Password123!
+      POSTGRES_DB: vibeflix
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_prod:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  ml:
+    build:
+      context: ./VibeFlix.ML
+    container_name: vibeflix_ml_prod
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./VibeFlix.Api
+    container_name: vibeflix_api_prod
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=db;Database=vibeflix;Username=postgres;Password=Password123!
+      - ML_SERVICE_URL=http://ml:8000/embed
+    depends_on:
+      - db
+      - ml
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: ./VibeFlix.UI
+    container_name: vibeflix_ui_prod
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  cloudflare:
+    image: cloudflare/cloudflared:latest
+    container_name: vibeflix_cloudflare
+    command: tunnel --url http://ui:80
+    restart: always
+    depends_on:
+      - ui
+
+  localtunnel:
+    image: node:20-alpine
+    container_name: vibeflix_localtunnel
+    command: npx --yes localtunnel --port 80 --local-host ui --subdomain vibeflix-metehan
+    restart: always
+    depends_on:
+      - ui
+
+volumes:
+  pgdata_prod:

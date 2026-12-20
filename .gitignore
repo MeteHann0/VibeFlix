@@ -1,0 +1,40 @@
+# ML Model & Generated Dataset
+VibeFlix.ML/Metehan-Vibe-Model-v1/
+VibeFlix.ML/large_dataset.json
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Proposal & Report Files
+VibeFlix_Project_Proposal.html
+VibeFlix_Project_Proposal.pdf
+VibeFlix_Proje_Onerisi_TR.pdf
+generate_proposal_pdf.py
+*.pdf
+
+# One-off Scratch / DB Patch Scripts
+scratch_check.py
+enrich_sherlock.py
+insert_breaking_bad.py
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# .NET (VibeFlix.Api)
+VibeFlix.Api/bin/
+VibeFlix.Api/obj/
+*.user
+
+# React / Node (VibeFlix.UI)
+VibeFlix.UI/node_modules/
+VibeFlix.UI/dist/
+
+# IDE & OS
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db

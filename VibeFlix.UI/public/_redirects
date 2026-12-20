@@ -1,0 +1,2 @@
+/api/*  https://vibeflix-metehan.loca.lt/api/:splat  200!
+/*      /index.html                                  200
